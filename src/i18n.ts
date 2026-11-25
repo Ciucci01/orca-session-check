@@ -44,6 +44,7 @@ const DICT = {
   'group.keep': { en: 'Keep open', de: 'Offen lassen', es: 'Mantener abierto', ko: '열어 두기' },
   'group.check': { en: 'Check first', de: 'Erst prüfen', es: 'Revisar primero', ko: '먼저 확인' },
   'group.safe': { en: 'Can close', de: 'Schließbar', es: 'Se puede cerrar', ko: '닫아도 됨' },
+  'group.main': { en: 'Main worktrees', de: 'Haupt-Worktrees', es: 'Worktrees principales', ko: '메인 워크트리' },
   'group.unknown': { en: 'Not checked', de: 'Nicht geprüft', es: 'Sin revisar', ko: '검사 못 함' },
   'empty.none.title': { en: 'No workspaces', de: 'Keine Workspaces', es: 'No hay workspaces', ko: '워크스페이스 없음' },
   'empty.none.text': { en: 'Add a workspace in Orca, then rescan.', de: 'Workspace in Orca hinzufügen, dann neu scannen.', es: 'Añade un workspace en Orca y vuelve a escanear.', ko: 'Orca에 워크스페이스를 추가한 뒤 다시 검사하세요.' },
