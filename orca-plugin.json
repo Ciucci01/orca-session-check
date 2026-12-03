@@ -83,13 +83,15 @@
           "auto",
           "en",
           "de",
-          "es"
+          "es",
+          "ko"
         ],
         "enumLabels": [
           "Automatic",
           "English",
           "Deutsch",
-          "Español"
+          "Español",
+          "한국어"
         ]
       }
     ],

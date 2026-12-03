@@ -8,10 +8,11 @@ const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1
 // Names, git terms and words that are the same in that language
 const SAME_AS_EN: Partial<Record<Lang, readonly MsgKey[]>> = {
   de: ['card.details', 'bar.unknownAll', 'bar.ok', 'err.statusFailed', 'err.stashFailed'],
-  es: ['card.commit', 'card.upstream', 'chip.stash', 'command.refreshed', 'err.partialClone']
+  es: ['card.commit', 'card.upstream', 'chip.stash', 'command.refreshed', 'err.partialClone'],
+  ko: ['card.detached']
 }
 
-test('every key has a text in en, de and es, none empty', () => {
+test('every key has a text in en, de, es and ko, none empty', () => {
   assert.ok(keys.length > 50)
   for (const k of keys) {
     for (const l of LANGS) {
@@ -51,10 +52,12 @@ test('no em dash anywhere, no stand-in umlauts in German', () => {
   assert.equal(tr('de', 'err.listFailed'), 'Workspaces konnten nicht gelesen werden')
   assert.equal(tr('es', 'panel.current'), 'Sesión actual')
   assert.equal(tr('es', 'card.hide'), 'Ocultar')
+  assert.equal(tr('ko', 'panel.current'), '지금 세션')
+  assert.equal(tr('ko', 'card.hide'), '숨기기')
 })
 
-test('German and Spanish differ from English, except names and git terms', () => {
-  for (const l of ['de', 'es'] as const) {
+test('German, Spanish and Korean differ from English, except names and git terms', () => {
+  for (const l of ['de', 'es', 'ko'] as const) {
     for (const k of keys) {
       if (SAME_AS_EN[l]?.includes(k)) continue
       if (k === 'chip.operation') continue
@@ -96,6 +99,7 @@ test('resolveLang: auto follows the locale, explicit wins, garbage is auto', () 
   assert.equal(resolveLang('auto', 'de-DE'), 'de')
   assert.equal(resolveLang('auto', 'es-MX'), 'es')
   assert.equal(resolveLang('auto', 'es_419'), 'es')
+  assert.equal(resolveLang('auto', 'ko-KR'), 'ko')
   assert.equal(resolveLang('auto', 'en-GB'), 'en')
   assert.equal(resolveLang('auto', 'fr'), 'en')
   assert.equal(resolveLang('auto', ''), 'en')

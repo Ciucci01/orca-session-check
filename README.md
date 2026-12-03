@@ -20,7 +20,7 @@ After a day with several agents you have a dozen worktrees open and no idea whic
 - **Status bar count:** `Sessions 3 open` or `Sessions ok` in Orca's status bar, without opening the panel. Hidden worktrees do not count, and a worktree that could not be checked never counts as ok (`Sessions ?` when none could be checked). The tooltip names the five worktrees with the most uncommitted files. Clicking it rescans.
 - **Agent finished, work left:** a desktop notification such as `acme-shop / checkout: agent finished, 3 files uncommitted` when an agent stops and its worktree still has uncommitted files, new files or unpushed commits. At most one per worktree every 10 minutes, never for hidden or clean worktrees, and you can switch it off.
 - **Files that must not be committed:** a red chip such as `1 sensitive file` or `1 secret in repo` when a worktree has a `.env`, a private key, a password database or a credentials file that git does not ignore, or that is tracked already, and an amber `junk files` chip for `node_modules`, `.DS_Store` and new archives or dumps. The card lists them under *Do not commit* as `.env (not ignored)` or `deploy/prod.pem (already tracked)`. Judged by the **file name only**, see [Sensitive files](#sensitive-files).
-- **English, German, Spanish:** the panel, the status bar and the notification follow Orca's language, or the one you pick in the settings. Names, branches and file paths are always shown as they are.
+- **English, German, Spanish, Korean:** the panel, the status bar and the notification follow Orca's language, or the one you pick in the settings. Names, branches and file paths are always shown as they are.
 - **Facts only:** it never closes, deletes, commits, stashes, pushes or fetches anything, and never reads file contents.
 
 ## See it
@@ -37,7 +37,7 @@ After a day with several agents you have a dozen worktrees open and no idea whic
 
 ![Status bar item with a tooltip and a desktop notification](assets/screenshot-alerts.png)
 
-**English, Deutsch, Español.** The panel follows Orca's language or the one you pick in the settings.
+**English, Deutsch, Español, 한국어.** The panel follows Orca's language or the one you pick in the settings.
 
 ![The same panel in English, German and Spanish](assets/screenshot-languages.png)
 
@@ -109,7 +109,7 @@ From source: `git clone https://github.com/brodesigns/orca-session-check`, then 
 | Background refresh | 120 s | How often the status bar count is refreshed while the panel is closed (30 to 600 seconds, `0` = off). Agent and workspace changes rescan the workspace concerned either way. |
 | Notify when an agent finishes | on | The desktop notification described above. |
 | Warn about sensitive files | on | The chips, the *Do not commit* list and the verdict for [sensitive files](#sensitive-files). Off, no file is reported and the verdict ignores names. |
-| Language | Automatic | `Automatic` follows Orca's language (English when it is none of the three), or pick English, Deutsch or Español. |
+| Language | Automatic | `Automatic` follows Orca's language (English when it is none of the four), or pick English, Deutsch, Español or 한국어. |
 
 The worker rescans on its own: once shortly after Orca starts, when an agent or a workspace changes (only the workspace concerned), and on the background refresh. A workspace is read again on its own account at most every 15 seconds, and at most 4 repositories are read at the same time.
 
@@ -142,7 +142,7 @@ Orca labels every plugin with a worker "Full access". Here is what this one does
 <details>
 <summary>How it works, develop</summary>
 
-The git logic is in `src/git.ts` (pure functions: arguments, parsers, verdict). `src/runner.ts` is the only place that starts git. `src/worker.ts` scans, answers the panel, updates the status bar and sends the notification, `src/summary.ts` builds their text, `src/sensitive.ts` holds the name rules for sensitive files, `src/chips.ts` turns the numbers into chips and groups, `src/i18n.ts` holds every text in English, German and Spanish, `src/panel.tsx` draws it. About 2,200 lines of code in `src/`, plus tests that run against real temporary git repositories, including malicious ones.
+The git logic is in `src/git.ts` (pure functions: arguments, parsers, verdict). `src/runner.ts` is the only place that starts git. `src/worker.ts` scans, answers the panel, updates the status bar and sends the notification, `src/summary.ts` builds their text, `src/sensitive.ts` holds the name rules for sensitive files, `src/chips.ts` turns the numbers into chips and groups, `src/i18n.ts` holds every text in English, German, Spanish and Korean, `src/panel.tsx` draws it. About 2,200 lines of code in `src/`, plus tests that run against real temporary git repositories, including malicious ones.
 
 ```bash
 orca plugin types .       # write the typings to .orca/
