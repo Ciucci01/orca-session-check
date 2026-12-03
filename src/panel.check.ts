@@ -39,5 +39,6 @@ export default defineCheck({
   byProject: { requests: { 'sessions.get': state, 'config.get': config }, persisted: { plugin: { grouping: 'project' } } },
   german: { requests: { 'sessions.get': state, 'config.get': { ...config, language: 'de' } } },
   spanish: { requests: { 'sessions.get': state, 'config.get': { ...config, language: 'es' } } },
+  korean: { requests: { 'sessions.get': state, 'config.get': { ...config, language: 'ko' } } },
   empty: { requests: { 'sessions.get': { sessions: [], truncated: false, updatedAt: Date.now() }, 'config.get': config } }
 })

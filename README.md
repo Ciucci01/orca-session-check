@@ -39,7 +39,7 @@ After a day with several agents you have a dozen worktrees open and no idea whic
 
 **English, Deutsch, Español, 한국어.** The panel follows Orca's language or the one you pick in the settings.
 
-![The same panel in English, German and Spanish](assets/screenshot-languages.png)
+![The same panel in English, German, Spanish and Korean](assets/screenshot-languages.png)
 
 **One project at a time.** The same list grouped by project.
 
